@@ -21,6 +21,19 @@ public class MyHashMap {
         }
         table[index].add(new MyMapNode(key,1));
     }
+    void remove(String key) {
+        int index=key.hashCode()%10;
+        if (index<0) {
+            index=-index;
+        }
+        for (int i=0;i<table[index].size();i++) {
+            MyMapNode node=table[index].get(i);
+            if (node.key.equals(key)) {
+                table[index].remove(i);
+                return;
+            }
+        }
+    }
     void display() {
         for (int i=0;i<10;i++) {
             for (int j=0;j<table[i].size();j++) {
